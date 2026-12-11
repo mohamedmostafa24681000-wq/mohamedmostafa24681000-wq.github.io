@@ -115,19 +115,21 @@ p{margin:0}
 .fab svg{width:24px;height:24px}
 
 /* ===== hero ===== */
-.hero{position:relative;padding-block-start:clamp(74px,8.2vw,100px);overflow:hidden;isolation:isolate}
-.hero-name{position:absolute;inset-inline:0;inset-block-start:clamp(54px,6.4vw,84px);z-index:1;text-align:center;
-  font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,11.6vw,9.4rem);line-height:.86;
+.hero{position:relative;padding-block-start:clamp(74px,8.2vw,100px);overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 8% 104%,var(--red-soft) 0%,transparent 58%),
+             radial-gradient(90% 70% at 92% 0%,var(--red-glow) 0%,transparent 62%)}
+.hero-name{position:absolute;inset-inline:0;inset-block-start:clamp(56px,7.2vw,96px);z-index:1;text-align:center;
+  font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,10.4vw,8.6rem);line-height:.86;
   letter-spacing:-.02em;white-space:nowrap;pointer-events:none;color:var(--ink)}
 :root[data-lang="ar"] .hero-name{letter-spacing:-.005em;word-spacing:-.06em;font-size:clamp(2.9rem,17.4vw,13.5rem);line-height:1;transform:scaleX(1.1);transform-origin:center}
 
 .hero-glow{position:absolute;z-index:0;left:50%;inset-block-start:14%;transform:translateX(-50%);
   width:min(760px,92vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--red-glow),transparent 72%);
   filter:blur(6px);pointer-events:none}
-.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  gap:clamp(10px,2.4vw,30px);padding-block-start:clamp(96px,12vw,150px);padding-block-end:clamp(4px,1.4vw,18px)}
-.hero-l{max-width:36ch}
-.hero-r{text-align:end;justify-self:end;max-width:34ch;align-self:center}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;
+  gap:clamp(10px,2.4vw,30px);padding-block-start:clamp(96px,11.4vw,140px);padding-block-end:0}
+.hero-l{max-width:36ch;align-self:center;padding-block-end:clamp(10px,4vh,60px)}
+.hero-r{text-align:end;justify-self:end;max-width:34ch;align-self:center;padding-block-end:clamp(10px,4vh,60px)}
 .hl{font-family:var(--caps);font-weight:700;text-transform:uppercase;font-size:clamp(1.35rem,2.35vw,2.35rem);
   line-height:1.02;letter-spacing:-.005em}
 :root[data-lang="ar"] .hl{letter-spacing:0;line-height:1.35;font-size:clamp(1.4rem,2.5vw,2.5rem)}
@@ -137,8 +139,16 @@ p{margin:0}
 .hero-p{margin-block-start:14px;color:var(--ink2);font-size:15.5px;line-height:1.85;max-width:33ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:22px}
 .hero-fig{position:relative;z-index:2;justify-self:center;margin:0}
-.hero-fig img{height:clamp(280px,46vh,500px);width:auto;object-fit:contain;
+.hero-fig img{height:clamp(300px,66vh,640px);width:auto;object-fit:contain;display:block;
   filter:drop-shadow(0 34px 50px rgba(43,15,12,.28))}
+
+/* diagonal band inside the hero (in front of the portrait's legs) */
+.mq-band{position:absolute;z-index:5;inset-block-end:38px;inset-inline-start:-8%;width:116%;
+  transform:rotate(-4.5deg);transform-origin:50% 100%;background:var(--red);color:#fff;overflow:hidden;
+  padding-block:13px;border-block:1px solid rgba(0,0,0,.08);box-shadow:0 16px 30px -22px rgba(43,15,12,.55);pointer-events:none}
+.mq-band .mq-track{animation-duration:26s;animation-direction:reverse}
+.mq-band span{font-size:clamp(12px,1.2vw,15px)}
+:root[data-lang="ar"] .mq-band span{font-size:clamp(12.5px,1.25vw,15.5px)}
 
 /* marquee */
 .mqwrap{overflow:hidden;padding-block:10px 26px}
@@ -412,6 +422,16 @@ p{margin:0}
     </figure>
     <div class="hero-r">
       <h2 class="hl" data-en="THAT MAKE YOUR <span class='red'>BRAND SEEN.</span>">بتخلّي البراند بتاعك <span class="red">يتشاف.</span></h2>
+    </div>
+  </div>
+  <div class="mq-band" aria-hidden="true">
+    <div class="mq-track band-track">
+      <div data-en="<span>Business sites <b>✦</b></span><span>Online stores <b>✦</b></span><span>Landing pages <b>✦</b></span><span>Brand identity <b>✦</b></span><span>Arabic RTL <b>✦</b></span><span>Fast on mobile <b>✦</b></span>">
+        <span>مواقع تعريفية <b>✦</b></span><span>متاجر إلكترونية <b>✦</b></span><span>لاندنج بايج <b>✦</b></span><span>هوية بصرية <b>✦</b></span><span>عربي RTL <b>✦</b></span><span>سريع على الموبايل <b>✦</b></span>
+      </div>
+      <div>
+        <span>مواقع تعريفية <b>✦</b></span><span>متاجر إلكترونية <b>✦</b></span><span>لاندنج بايج <b>✦</b></span><span>هوية بصرية <b>✦</b></span><span>عربي RTL <b>✦</b></span><span>سريع على الموبايل <b>✦</b></span>
+      </div>
     </div>
   </div>
 </section>
@@ -729,11 +749,12 @@ p{margin:0}
     var lbl=document.getElementById('langLbl'); if(lbl) lbl.textContent = en ? 'ع' : 'EN';
     var lb=document.getElementById('langBtn'); if(lb) lb.setAttribute('aria-label', en?'Switch to Arabic':'تغيير اللغة');
     /* keep the marquee's second copy in sync */
-    var track=document.querySelector('.mq-track');
-    if(track && track.children.length>1){
-      track.children[1].innerHTML = track.children[0].innerHTML;
-      track.children[1].setAttribute('aria-hidden','true');
-    }
+    document.querySelectorAll('.mq-track').forEach(function(track){
+      if(track.children.length>1){
+        track.children[1].innerHTML = track.children[0].innerHTML;
+        track.children[1].setAttribute('aria-hidden','true');
+      }
+    });
     try{ localStorage.setItem('mm-lang',l); }catch(e){}
   }
   function applyTheme(t){
@@ -806,4 +827,4 @@ p{margin:0}
 
 </script>
 </body>
-</html>
+      </html>
