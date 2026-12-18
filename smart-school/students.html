@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكاوى الطلاب</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/db-client.js"></script>
+<style>
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pg-empty{text-align:center;color:var(--ink-2);padding:40px 12px}
+.pg-form{max-width:640px;display:grid;gap:14px}
+table.ss-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ss-table th,.ss-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.ss-table th{color:var(--ink-2);font-weight:600;font-size:.8rem;background:var(--surface-2)}
+.ss-table td:first-child,.ss-table th:first-child{text-align:start}
+.ss-table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="ss-header"></div>
+
+<main class="ss-container">
+  <section class="ss-hero"><h1 data-i18n="sr_title"></h1><p data-i18n="sr_sub"></p></section>
+  <form class="ss-card pg-form" id="sr-form">
+    <div><label class="ss-label" for="sr-name" data-i18n="sr_name"></label><input class="ss-input" id="sr-name" maxlength="60" data-i18n-ph="sr_name_ph"></div>
+    <div><label class="ss-label" for="sr-type" data-i18n="sr_type"></label><select class="ss-select" id="sr-type"></select></div>
+    <div><label class="ss-label" for="sr-loc" data-i18n="sr_loc"></label><input class="ss-input" id="sr-loc" maxlength="80" data-i18n-ph="sr_loc_ph"></div>
+    <div><label class="ss-label" for="sr-details" data-i18n="sr_details"></label><textarea class="ss-textarea" id="sr-details" required maxlength="1500" data-i18n-ph="sr_details_ph"></textarea></div>
+    <button class="ss-btn" type="submit" id="sr-go"><i class="fas fa-shield-halved"></i> <span data-i18n="sr_send"></span></button>
+  </form>
+  <div class="ss-card" id="sr-done" style="display:none;max-width:640px;text-align:center"><h2 data-i18n="sr_thanks"></h2><p data-i18n="sr_thanks_sub"></p></div>
+</main>
+<footer class="ss-footer"><div class="ss-container" data-i18n="footer">© 2026</div></footer>
+<script>
+SS.addDict({'sr_title': 'صوت الطالب', 'sr_sub': 'بلاغك سري، وبيوصل للإدارة بس. تقدر تسيب الاسم فاضي.', 'sr_name': 'الاسم (اختياري)', 'sr_name_ph': 'اتركه فارغًا للبقاء مجهولًا', 'sr_type': 'نوع المشكلة', 'sr_loc': 'أين ومتى حدث هذا؟', 'sr_loc_ph': 'مثلًا: الطابق الثاني - الفسحة', 'sr_details': 'تفاصيل البلاغ', 'sr_details_ph': 'اكتب بوضوح ما تريد إخبارنا به…', 'sr_send': 'إرسال بسرية', 'sr_thanks': 'وصل بلاغك 🛡️', 'sr_thanks_sub': 'شكرًا لشجاعتك. الإدارة هتتعامل معاه بسرية تامة.', 'sr_fail': 'تعذّر الإرسال. جرّب تاني.', 'footer': '© 2026 جميع الحقوق محفوظة'},{'sr_title': 'Student voice', 'sr_sub': 'Your report is confidential and goes to the administration only. You may leave the name empty.', 'sr_name': 'Name (optional)', 'sr_name_ph': 'Leave empty to stay anonymous', 'sr_type': 'Type of issue', 'sr_loc': 'Where and when did it happen?', 'sr_loc_ph': 'e.g. Second floor, break time', 'sr_details': 'Details', 'sr_details_ph': 'Write clearly what you want to tell us…', 'sr_send': 'Send confidentially', 'sr_thanks': 'Your report was received 🛡️', 'sr_thanks_sub': 'Thank you for speaking up. The administration will handle it confidentially.', 'sr_fail': 'Could not send. Try again.', 'footer': '© 2026 All rights reserved'});
+
+var TYPES=['🔴 تنمر','🟠 مضايقة','🟡 مشكلة مع زميل','🔵 مشكلة مع مدرس','⚪ أخرى'];
+var TYPES_EN=['🔴 Bullying','🟠 Harassment','🟡 Problem with a classmate','🔵 Problem with a teacher','⚪ Other'];
+function fillTypes(){var s=document.getElementById('sr-type'),v=s.value;s.innerHTML=TYPES.map(function(t,i){return '<option value="'+SS.esc(t)+'">'+SS.esc(SS.lang==='en'?TYPES_EN[i]:t)+'</option>';}).join('');if(v)s.value=v;}
+fillTypes();document.addEventListener('ss:lang',fillTypes);
+document.getElementById('sr-form').addEventListener('submit',function(e){
+  e.preventDefault();var b=document.getElementById('sr-go');b.disabled=true;var id=Date.now();
+  SS.db().then(function(db){return db.ref('safetyReports/'+id).set({id:id,name:document.getElementById('sr-name').value.trim()||'مجهول',type:document.getElementById('sr-type').value,location:document.getElementById('sr-loc').value.trim(),details:document.getElementById('sr-details').value.trim(),date:new Date().toLocaleString('ar-EG')});})
+  .then(function(){e.target.style.display='none';document.getElementById('sr-done').style.display='';})
+  .catch(function(){SS.toast(SS.t('sr_fail'));}).then(function(){b.disabled=false;});
+});
+
+</script>
+<script src="assets/i18n-pages.js"></script>
+</body>
+</html>

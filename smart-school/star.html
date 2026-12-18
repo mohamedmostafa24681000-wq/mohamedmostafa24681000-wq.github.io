@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نجوم المدرسة</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/db-client.js"></script>
+<style>
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pg-empty{text-align:center;color:var(--ink-2);padding:40px 12px}
+.pg-form{max-width:640px;display:grid;gap:14px}
+table.ss-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ss-table th,.ss-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.ss-table th{color:var(--ink-2);font-weight:600;font-size:.8rem;background:var(--surface-2)}
+.ss-table td:first-child,.ss-table th:first-child{text-align:start}
+.ss-table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="ss-header"></div>
+
+<main class="ss-container">
+  <section class="ss-hero"><h1 data-i18n="st_title"></h1><p data-i18n="st_sub"></p></section>
+  <div class="pg-grid" id="st-grid"></div>
+</main>
+<footer class="ss-footer"><div class="ss-container" data-i18n="footer">© 2026</div></footer>
+<script>
+SS.addDict({'st_title': 'نجوم المدرسة', 'st_sub': 'طلابنا المتميزون وإنجازاتهم.', 'st_none': 'لم تتم إضافة نجوم بعد.', 'footer': '© 2026 جميع الحقوق محفوظة'},{'st_title': 'Honor roll', 'st_sub': 'Our outstanding students and their achievements.', 'st_none': 'No stars added yet.', 'footer': '© 2026 All rights reserved'});
+
+function draw(list){
+  var g=document.getElementById('st-grid');
+  if(!list.length){g.innerHTML='<div class="pg-empty" style="grid-column:1/-1">'+SS.t('st_none')+'</div>';return;}
+  g.innerHTML=list.map(function(s){
+    var img=s.img?'<img src="'+SS.esc(s.img)+'" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--mark)">':'<div style="width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--mark);color:var(--mark-ink);font:700 2.2rem var(--font-display)">'+SS.esc((s.name||'?').trim().charAt(0))+'</div>';
+    return '<div class="ss-card" style="text-align:center" data-no-i18n><div style="display:grid;place-items:center;margin-bottom:12px">'+img+'</div><h3 style="margin:0 0 6px">'+SS.esc(s.name)+'</h3><span class="ss-badge mark">⭐ '+SS.esc(s.achieve||'')+'</span></div>';
+  }).join('');
+}
+SS.ready(function(){SS.db().then(function(db){db.ref('honorRoll').on('value',function(s){var v=s.val()||{};draw(Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return (b.id||0)-(a.id||0);}));});});});
+
+</script>
+<script src="assets/i18n-pages.js"></script>
+</body>
+</html>

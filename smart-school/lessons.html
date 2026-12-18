@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح الدروس</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/db-client.js"></script>
+<style>
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pg-empty{text-align:center;color:var(--ink-2);padding:40px 12px}
+.pg-form{max-width:640px;display:grid;gap:14px}
+table.ss-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ss-table th,.ss-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.ss-table th{color:var(--ink-2);font-weight:600;font-size:.8rem;background:var(--surface-2)}
+.ss-table td:first-child,.ss-table th:first-child{text-align:start}
+.ss-table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="ss-header"></div>
+
+<main class="ss-container">
+  <section class="ss-hero"><h1 data-i18n="ls_title"></h1><p data-i18n="ls_sub"></p></section>
+  <div class="ss-card" style="display:grid;gap:12px;margin-bottom:22px">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input class="ss-input" id="ls-q" data-i18n-ph="ls_search"><select class="ss-select" id="ls-grade" style="width:auto"></select></div>
+    <div id="ls-subjects" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+  <div class="pg-grid" id="ls-grid"></div>
+  <h2 style="margin:36px 0 12px" data-i18n="ls_books"></h2>
+  <div class="pg-grid" id="ls-books"></div>
+</main>
+<div id="ls-modal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(5,10,24,.75);padding:16px;place-items:center">
+  <div class="ss-card" style="width:min(860px,100%);padding:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b id="ls-mtitle" data-no-i18n></b><button class="ss-iconbtn" id="ls-close" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div id="ls-player" style="aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="ss-btn mark sm" id="ls-ask"><i class="fas fa-graduation-cap"></i> <span data-i18n="ls_ask"></span></button></div>
+  </div>
+</div>
+<footer class="ss-footer"><div class="ss-container" data-i18n="footer">© 2026</div></footer>
+<script>
+SS.addDict({'ls_title': 'شرح الدروس', 'ls_sub': 'فيديوهات وكتب لكل المواد. وتقدر تسأل نور عن أي درس.', 'ls_search': 'ابحث عن درس أو مادة…', 'ls_allgrades': 'كل الصفوف', 'ls_allsubj': 'كل المواد', 'ls_g1': 'الصف الأول', 'ls_g2': 'الصف الثاني', 'ls_g3': 'الصف الثالث', 'ls_none': 'لا توجد دروس مطابقة بعد.', 'ls_books': 'الكتب والمراجع', 'ls_nobooks': 'لا توجد كتب بعد.', 'ls_ask': 'اسأل نور عن الدرس', 'footer': '© 2026 جميع الحقوق محفوظة'},{'ls_title': 'Lessons', 'ls_sub': 'Videos and books for every subject. You can ask Nour about any lesson.', 'ls_search': 'Search a lesson or subject…', 'ls_allgrades': 'All grades', 'ls_allsubj': 'All subjects', 'ls_g1': 'Grade 1', 'ls_g2': 'Grade 2', 'ls_g3': 'Grade 3', 'ls_none': 'No matching lessons yet.', 'ls_books': 'Books & references', 'ls_nobooks': 'No books yet.', 'ls_ask': 'Ask Nour about this lesson', 'footer': '© 2026 All rights reserved'});
+
+var videos=[],books=[],grade='',subj='',q='',cur=null;
+function ytId(u){var m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null;}
+function thumb(v){if(v.thumb)return v.thumb;var id=ytId(v.url);return id?'https://img.youtube.com/vi/'+id+'/mqdefault.jpg':'';}
+function gname(g){return SS.t('ls_g'+g);}
+function fillGrade(){var s=document.getElementById('ls-grade'),v=s.value;s.innerHTML='<option value="">'+SS.esc(SS.t('ls_allgrades'))+'</option>'+[1,2,3].map(function(g){return '<option value="'+g+'">'+SS.esc(gname(g))+'</option>';}).join('');s.value=v;}
+function match(x){return (!grade||String(x.grade)===grade)&&(!subj||x.subject===subj)&&(!q||((x.title||'')+' '+(x.subject||'')+' '+(x.unit||'')).toLowerCase().indexOf(q)>-1);}
+function render(){
+  var subs=[];videos.concat(books).forEach(function(x){if(x.subject&&subs.indexOf(x.subject)<0)subs.push(x.subject);});
+  document.getElementById('ls-subjects').innerHTML=['' ].concat(subs).map(function(s){return '<button class="ss-btn sm '+(s===subj?'mark':'ghost')+'" data-s="'+SS.esc(s)+'" data-no-i18n>'+(s?SS.esc(s):SS.t('ls_allsubj'))+'</button>';}).join('');
+  document.querySelectorAll('#ls-subjects button').forEach(function(b){b.onclick=function(){subj=b.dataset.s;render();};});
+  var vs=videos.filter(match), g=document.getElementById('ls-grid');
+  g.innerHTML=vs.length?vs.map(function(v,i){var t=thumb(v);return '<a href="#" class="ss-card" data-i="'+i+'" style="padding:0;overflow:hidden;text-decoration:none;color:var(--ink);display:block" data-no-i18n><div style="aspect-ratio:16/9;background:var(--surface-2) center/cover '+(t?'url('+SS.esc(t)+')':'')+';position:relative;display:grid;place-items:center"><i class="fas fa-circle-play" style="font-size:2.4rem;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))"></i>'+(v.dur?'<span class="ss-badge" style="position:absolute;bottom:8px;inset-inline-start:8px">'+SS.esc(v.dur)+'</span>':'')+'</div><div style="padding:14px"><b>'+SS.esc(v.title)+'</b><div style="color:var(--ink-2);font-size:.82rem;margin-top:4px">'+SS.esc(v.subject||'')+' · '+SS.esc(gname(v.grade))+(v.unit?' · '+SS.esc(v.unit):'')+'</div></div></a>';}).join(''):'<div class="pg-empty" style="grid-column:1/-1">'+SS.t('ls_none')+'</div>';
+  g.querySelectorAll('a[data-i]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(vs[+a.dataset.i]);};});
+  var bs=books.filter(match);
+  document.getElementById('ls-books').innerHTML=bs.length?bs.map(function(b){return '<a class="ss-card" target="_blank" rel="noopener" href="'+SS.esc(b.url||'#')+'" style="text-decoration:none;color:var(--ink);display:flex;gap:12px;align-items:center" data-no-i18n><span class="ss-extra-icon" style="margin:0"><i class="fas fa-book"></i></span><span><b>'+SS.esc(b.title)+'</b><div style="color:var(--ink-2);font-size:.82rem">'+SS.esc(b.subject||'')+' · '+SS.esc(gname(b.grade))+'</div></span></a>';}).join(''):'<div class="pg-empty" style="grid-column:1/-1">'+SS.t('ls_nobooks')+'</div>';
+}
+function open(v){cur=v;var id=ytId(v.url),p=document.getElementById('ls-player');
+  p.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" style="width:100%;height:100%;border:0" allowfullscreen allow="accelerometer;encrypted-media;picture-in-picture"></iframe>':(v.url?'<video src="'+SS.esc(v.url)+'" controls style="width:100%;height:100%"></video>':'');
+  document.getElementById('ls-mtitle').textContent=v.title;document.getElementById('ls-modal').style.display='grid';}
+function close(){document.getElementById('ls-player').innerHTML='';document.getElementById('ls-modal').style.display='none';}
+document.getElementById('ls-close').onclick=close;
+document.getElementById('ls-modal').onclick=function(e){if(e.target===this)close();};
+document.getElementById('ls-ask').onclick=function(){if(!cur)return;var m=SS.lang==='en'?'Explain this lesson to me: ':'اشرح لي درس: ';close();SS.nour&&SS.nour.ask(m+cur.title+(cur.subject?' ('+cur.subject+')':''),'explain');};
+document.getElementById('ls-q').oninput=function(){q=this.value.trim().toLowerCase();render();};
+document.getElementById('ls-grade').onchange=function(){grade=this.value;render();};
+fillGrade();document.addEventListener('ss:lang',function(){fillGrade();render();});
+SS.ready(function(){SS.db().then(function(db){
+  db.ref('lessons').on('value',function(s){var v=s.val()||{};videos=Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return (b.id||0)-(a.id||0);});render();});
+  db.ref('library').on('value',function(s){var v=s.val()||{};books=Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return (b.id||0)-(a.id||0);});render();});
+});});
+
+</script>
+<script src="assets/i18n-pages.js"></script>
+</body>
+</html>
