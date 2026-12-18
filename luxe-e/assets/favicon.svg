@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="بنيان">
-  <rect width="64" height="64" rx="15" fill="#E22B22"/>
-  <rect x="19" y="19" width="26" height="26" rx="7" fill="#FBF7F1"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8C00"/><stop offset="1" stop-color="#FA6E00"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0a0a0a"/><path d="M5 25V8l11 9L27 8v17" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
