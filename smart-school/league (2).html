@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوري المدرسي</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/db-client.js"></script>
+<style>
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pg-empty{text-align:center;color:var(--ink-2);padding:40px 12px}
+.pg-form{max-width:640px;display:grid;gap:14px}
+table.ss-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ss-table th,.ss-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.ss-table th{color:var(--ink-2);font-weight:600;font-size:.8rem;background:var(--surface-2)}
+.ss-table td:first-child,.ss-table th:first-child{text-align:start}
+.ss-table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="ss-header"></div>
+
+<main class="ss-container">
+  <section class="ss-hero"><h1 data-i18n="lg_title"></h1><p data-i18n="lg_sub"></p></section>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px" id="lg-filter"></div>
+  <h2 style="margin:24px 0 12px" data-i18n="lg_matches"></h2>
+  <div class="pg-grid" id="lg-matches"></div>
+  <h2 style="margin:32px 0 12px" data-i18n="lg_table"></h2>
+  <div class="ss-table-wrap"><table class="ss-table"><thead><tr>
+    <th data-i18n="lg_team"></th><th data-i18n="lg_p"></th><th data-i18n="lg_w"></th><th data-i18n="lg_d"></th><th data-i18n="lg_l"></th><th data-i18n="lg_gf"></th><th data-i18n="lg_ga"></th><th data-i18n="lg_pts"></th>
+  </tr></thead><tbody id="lg-body"></tbody></table></div>
+</main>
+<footer class="ss-footer"><div class="ss-container" data-i18n="footer">© 2026</div></footer>
+<script>
+SS.addDict({'lg_title': 'الدوري المدرسي', 'lg_sub': 'المباريات والنتائج والترتيب لحظة بلحظة.', 'lg_matches': 'المباريات', 'lg_table': 'جدول الترتيب', 'lg_team': 'الفريق', 'lg_p': 'لعب', 'lg_w': 'فوز', 'lg_d': 'تعادل', 'lg_l': 'خسارة', 'lg_gf': 'له', 'lg_ga': 'عليه', 'lg_pts': 'نقاط', 'lg_all': 'الكل', 'lg_none': 'لا توجد مباريات بعد.', 'lg_st_done': 'انتهت', 'lg_st_soon': 'قادمة', 'lg_st_live': 'مباشرة', 'footer': '© 2026 جميع الحقوق محفوظة'},{'lg_title': 'School league', 'lg_sub': 'Matches, results and standings, live.', 'lg_matches': 'Matches', 'lg_table': 'Standings', 'lg_team': 'Team', 'lg_p': 'P', 'lg_w': 'W', 'lg_d': 'D', 'lg_l': 'L', 'lg_gf': 'GF', 'lg_ga': 'GA', 'lg_pts': 'Pts', 'lg_all': 'All', 'lg_none': 'No matches yet.', 'lg_st_done': 'Finished', 'lg_st_soon': 'Upcoming', 'lg_st_live': 'Live', 'footer': '© 2026 All rights reserved'});
+
+var all=[],sport='*';
+var ICON={'كرة قدم':'⚽','كرة سلة':'🏀','كرة طائرة':'🏐','كرة يد':'🤾','تنس طاولة':'🏓'};
+function status(m){return m.status==='انتهت'?'done':(m.status==='مباشرة'?'live':'soon');}
+function render(){
+  var list=all.filter(function(m){return sport==='*'||m.sport===sport;});
+  var sports=[];all.forEach(function(m){if(m.sport&&sports.indexOf(m.sport)<0)sports.push(m.sport);});
+  var f=document.getElementById('lg-filter');
+  f.innerHTML=['*'].concat(sports).map(function(s){return '<button class="ss-btn sm '+(s===sport?'mark':'ghost')+'" data-s="'+SS.esc(s)+'" data-no-i18n>'+(s==='*'?SS.t('lg_all'):SS.esc((ICON[s]||'')+' '+s))+'</button>';}).join('');
+  f.querySelectorAll('button').forEach(function(b){b.onclick=function(){sport=b.dataset.s;render();};});
+  var box=document.getElementById('lg-matches');
+  if(!list.length){box.innerHTML='<div class="pg-empty" style="grid-column:1/-1">'+SS.t('lg_none')+'</div>';}
+  else box.innerHTML=list.sort(function(a,b){return (b.id||0)-(a.id||0);}).map(function(m){
+    var st=status(m);
+    return '<div class="ss-card" data-no-i18n><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="ss-badge">'+SS.esc((ICON[m.sport]||'🏅')+' '+(m.sport||''))+'</span><span class="ss-badge '+(st==='done'?'ok':'mark')+'">'+SS.t('lg_st_'+st)+'</span></div>'+
+      '<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center"><b>'+SS.esc(m.t1)+'</b><span class="ss-display" style="font-size:1.7rem;background:var(--mark);color:var(--mark-ink);padding:2px 12px;border-radius:8px">'+(st==='done'?(m.s1+' - '+m.s2):'VS')+'</span><b>'+SS.esc(m.t2)+'</b></div>'+
+      (m.time?'<div style="text-align:center;color:var(--ink-2);font-size:.82rem;margin-top:10px" dir="ltr">'+SS.esc(String(m.time).replace('T',' '))+'</div>':'')+'</div>';
+  }).join('');
+  var T={};
+  all.filter(function(m){return m.status==='انتهت'&&(sport==='*'||m.sport===sport);}).forEach(function(m){
+    var a=+m.s1||0,b=+m.s2||0;
+    [[m.t1,a,b],[m.t2,b,a]].forEach(function(x){var t=T[x[0]]=T[x[0]]||{n:x[0],p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};
+      t.p++;t.gf+=x[1];t.ga+=x[2]; if(x[1]>x[2]){t.w++;t.pts+=3;}else if(x[1]===x[2]){t.d++;t.pts+=1;}else t.l++;});
+  });
+  var rows=Object.values(T).sort(function(a,b){return b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf;});
+  document.getElementById('lg-body').innerHTML=rows.length?rows.map(function(t,i){return '<tr data-no-i18n><td><b>'+(i+1)+'.</b> '+SS.esc(t.n)+'</td><td>'+t.p+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+t.gf+'</td><td>'+t.ga+'</td><td><b>'+t.pts+'</b></td></tr>';}).join(''):'<tr><td colspan="8" class="pg-empty">'+SS.t('lg_none')+'</td></tr>';
+}
+SS.ready(function(){SS.db().then(function(db){db.ref('matches').on('value',function(s){var v=s.val()||{};all=Object.keys(v).map(function(k){return v[k];});render();});});});
+document.addEventListener('ss:lang',render);
+
+</script>
+<script src="assets/i18n-pages.js"></script>
+</body>
+</html>

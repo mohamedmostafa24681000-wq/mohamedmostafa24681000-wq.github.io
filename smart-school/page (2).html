@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/db-client.js"></script>
+<style>
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pg-empty{text-align:center;color:var(--ink-2);padding:40px 12px}
+.pg-form{max-width:640px;display:grid;gap:14px}
+table.ss-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ss-table th,.ss-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.ss-table th{color:var(--ink-2);font-weight:600;font-size:.8rem;background:var(--surface-2)}
+.ss-table td:first-child,.ss-table th:first-child{text-align:start}
+.ss-table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="ss-header"></div>
+
+<main class="ss-container" id="pg-root"><div class="pg-empty" data-i18n="pg_loading"></div></main>
+<footer class="ss-footer"><div class="ss-container" data-i18n="footer">© 2026</div></footer>
+<script>
+SS.addDict({'pg_loading': 'جارٍ التحميل…', 'pg_missing': 'الصفحة غير موجودة أو غير متاحة', 'pg_home': 'الرئيسية', 'pg_none': 'لا توجد عناصر بعد.', 'pg_open': 'فتح', 'footer': '© 2026 جميع الحقوق محفوظة'},{'pg_loading': 'Loading…', 'pg_missing': 'This page does not exist or is unavailable', 'pg_home': 'Home', 'pg_none': 'Nothing here yet.', 'pg_open': 'Open', 'footer': '© 2026 All rights reserved'});
+
+var pid=new URLSearchParams(location.search).get('id'), P=null, items=[];
+function ytId(u){var m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null;}
+function safeUrl(u){return /^(https?:|\/|[\w.-]+\.html|data:image\/)/i.test(u||'')?u:'#';}
+function T(o,b){return SS.pick(o,b);}
+function render(){
+  var root=document.getElementById('pg-root');
+  if(!P||P.visible===false){root.innerHTML='<div class="pg-empty"><h2>'+SS.esc(SS.t('pg_missing'))+'</h2><a class="ss-btn" href="index.html">'+SS.esc(SS.t('pg_home'))+'</a></div>';return;}
+  document.title=T(P,'title');
+  var h='<section class="ss-hero"><h1>'+SS.esc(T(P,'title'))+'</h1>'+(T(P,'desc')?'<p>'+SS.esc(T(P,'desc'))+'</p>':'')+'</section>';
+  if(P.type==='content'){
+    h+='<div style="max-width:780px;display:grid;gap:16px">'+(P.blocks||[]).map(function(b){
+      if(b.t==='h')return '<h2 style="margin:14px 0 0">'+SS.esc((SS.lang==='en'?(b.en||b.ar):(b.ar||b.en))||'')+'</h2>';
+      if(b.t==='p')return '<p style="margin:0;white-space:pre-wrap;font-size:1.05rem">'+SS.esc(SS.lang==='en'?(b.en||b.ar):(b.ar||b.en)||'')+'</p>';
+      if(b.t==='img'&&b.url)return '<img src="'+SS.esc(safeUrl(b.url))+'" alt="" style="max-width:100%;border-radius:14px;border:1.5px solid var(--line)">';
+      if(b.t==='video'){var id=ytId(b.url);return id?'<div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1.5px solid var(--line)"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div>':'';}
+      if(b.t==='btn')return '<div><a class="ss-btn" target="_blank" rel="noopener" href="'+SS.esc(safeUrl(b.url))+'">'+SS.esc(SS.lang==='en'?(b.en||b.ar):(b.ar||b.en)||'')+'</a></div>';
+      if(b.t==='hr')return '<hr style="border:0;border-top:1.5px solid var(--line);width:100%">';
+      return '';}).join('')+'</div>';
+  }else if(P.type==='list'){
+    var fs=P.fields||[];
+    if(!items.length)h+='<div class="pg-empty">'+SS.esc(SS.t('pg_none'))+'</div>';
+    else if(P.layout==='table')h+='<div class="ss-table-wrap"><table class="ss-table"><thead><tr>'+fs.filter(function(f){return f.t!=='image';}).map(function(f){return '<th>'+SS.esc(T2(f))+'</th>';}).join('')+'</tr></thead><tbody>'+items.map(function(it){return '<tr>'+fs.filter(function(f){return f.t!=='image';}).map(function(f){return '<td>'+cell(f,it[f.k])+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+    else h+='<div class="pg-grid">'+items.map(function(it){
+      var img=fs.filter(function(f){return f.t==='image'&&it[f.k];})[0], rest=fs.slice(1).filter(function(f){return f.t!=='image'&&it[f.k];});
+      return '<div class="ss-card" style="padding:0;overflow:hidden">'+(img?'<img src="'+SS.esc(safeUrl(it[img.k]))+'" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">':'')+'<div style="padding:16px"><h3 style="margin:0 0 8px">'+SS.esc(it[fs[0].k]||'')+'</h3>'+rest.map(function(f){return '<div style="margin-top:6px"><span style="color:var(--ink-2);font-size:.8rem">'+SS.esc(T2(f))+'</span><div>'+cell(f,it[f.k])+'</div></div>';}).join('')+'</div></div>';}).join('')+'</div>';
+  }
+  root.innerHTML=h;
+}
+function T2(f){return SS.lang==='en'?(f.en||f.ar):(f.ar||f.en);}
+function cell(f,v){ if(v==null||v==='')return '—'; if(f.t==='url')return '<a href="'+SS.esc(safeUrl(v))+'" target="_blank" rel="noopener">'+SS.esc(SS.t('pg_open'))+'</a>'; return SS.esc(v);}
+SS.ready(function(){
+  if(!pid){render();return;}
+  SS.db().then(function(db){
+    db.ref('sitePages/'+pid).on('value',function(s){P=s.val();if(P&&P.type==='link'&&P.url){location.replace(P.url);return;}render();});
+    db.ref('pageData/'+pid).on('value',function(s){var v=s.val()||{};items=Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return (b.id||0)-(a.id||0);});render();});
+  });
+});
+document.addEventListener('ss:lang',render);
+
+</script>
+<script src="assets/i18n-pages.js"></script>
+</body>
+</html>
