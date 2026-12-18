@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد مصطفى — تصميم وبرمجة مواقع</title>
+<meta name="description" content="محمد مصطفى: تصميم وبرمجة مواقع للمشاريع الصغيرة في مصر. مواقع حقيقية شغالة، عربي من اليمين للشمال.">
+<meta property="og:title" content="محمد مصطفى — تصميم وبرمجة مواقع">
+<meta property="og:description" content="مواقع للمشاريع الصغيرة في مصر. عربي من اليمين للشمال، سريع على الموبايل.">
+<meta property="og:image" content="https://mohamedmostafa24681000-wq.github.io/assets/og-cover-1200x630.jpg">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('la-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var l=localStorage.getItem('la-lang')||'ar';var d=document.documentElement;d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.lang=l;d.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();</script>
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 500;font-display:swap;src:url('assets/fonts/bodoni-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url('assets/fonts/bodoni-it-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/amiri700-ar.woff2') format('woff2');}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/plexar400-ar.woff2') format('woff2');}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/plexar600-ar.woff2') format('woff2');}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 600;font-display:swap;src:url('assets/fonts/inter-lat.woff2') format('woff2');}
+@font-face{font-family:'Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/mono-lat.woff2') format('woff2');}
+
+:root{
+  --paper:#F6F1E9; --paper-2:#EFE8DC; --ink:#16110E; --ink-2:#4A3F38; --ink-3:#7C6E64;
+  --line:rgba(22,17,14,.16); --line-2:rgba(22,17,14,.08);
+  --accent:#7C2D1E;
+  --display:'Bodoni Moda','Amiri',Georgia,'Times New Roman',serif;
+  --body:'Inter Tight','Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Plex Mono',ui-monospace,'SFMono-Regular',monospace;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(20px,5vw,72px);
+  --max:1320px;
+}
+html[data-theme="dark"]{
+  --paper:#12100E; --paper-2:#191614; --ink:#F3ECE2; --ink-2:#C2B6AA; --ink-3:#8C8074;
+  --line:rgba(243,236,226,.18); --line-2:rgba(243,236,226,.09);
+  --accent:#C9614A;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:400;font-size:clamp(15px,.55vw + 13px,17px);line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+html[data-lang="ar"] body{line-height:1.8}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:5px}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.rule{height:1px;background:var(--line);width:100%}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+html[data-lang="ar"] .label{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0}
+.display{font-family:var(--display);font-weight:400;line-height:.92;letter-spacing:-.02em}
+html[data-lang="ar"] .display{font-family:'Amiri',serif;font-weight:700;line-height:1.18;letter-spacing:0}
+
+/* nav */
+.nav{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(0);transition:border-color .5s var(--ease),background .5s var(--ease)}
+.nav::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;height:1px;background:var(--line);opacity:0;transition:opacity .5s var(--ease)}
+.nav[data-stuck="true"]::after{opacity:1}
+.nav-in{display:flex;align-items:center;gap:var(--s4);height:clamp(64px,7vw,84px)}
+.brand{font-family:var(--display);font-size:clamp(17px,1.5vw,21px);letter-spacing:-.01em;white-space:nowrap}
+html[data-lang="ar"] .brand{font-family:'Amiri',serif;font-weight:700;font-size:clamp(19px,1.7vw,24px)}
+.nav-links{display:flex;gap:clamp(16px,2.4vw,40px);margin-inline-start:auto}
+.nav-links a{position:relative;font-size:14px;color:var(--ink-2);padding-block:4px;transition:color .4s var(--ease)}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:inline-start;transition:transform .5s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.ctrl{display:flex;align-items:center;gap:var(--s2);margin-inline-start:var(--s4)}
+.lang{display:flex;align-items:center;gap:6px;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.1em}
+.lang span{color:var(--ink-3);transition:color .3s var(--ease)}
+.lang span[aria-current="true"]{color:var(--ink)}
+.lang i{width:1px;height:10px;background:var(--line);display:block}
+.theme{width:14px;height:14px;border-radius:50%;border:1px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);transition:transform .6s var(--ease)}
+html[data-theme="dark"] .theme{transform:rotate(180deg)}
+.burger{display:none}
+
+/* hero */
+.hero{padding-block-start:clamp(104px,14vw,180px);padding-block-end:clamp(48px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,420px));gap:clamp(24px,4vw,64px);align-items:end}
+html[data-lang="ar"] .hero-grid{grid-template-columns:minmax(0,min(34vw,420px)) minmax(0,1fr)}
+.hero-name{font-size:clamp(56px,10.6vw,168px);margin-block-end:var(--s3);overflow:visible;padding-block-end:.08em}
+.hero-role{font-family:var(--mono);font-size:clamp(11px,1vw,13px);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);margin-block-end:var(--s5)}
+html[data-lang="ar"] .hero-role{font-family:var(--body);font-weight:600;letter-spacing:.02em;font-size:clamp(13px,1.2vw,16px);text-transform:none}
+.hero-intro{max-width:34ch;color:var(--ink-2);margin-block-end:var(--s4)}
+.avail{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-block-end:var(--s3)}
+html[data-lang="ar"] .avail{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+.avail::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:15px;padding-block:10px;color:var(--ink)}
+.btn::after{content:"";position:absolute;inset-inline:0;inset-block-end:6px;height:1px;background:currentColor;transform-origin:inline-start;transition:transform .5s var(--ease)}
+.btn:hover::after{transform:scaleX(.28)}
+.btn .ar{font-family:var(--mono);font-size:13px;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+html[dir="rtl"] .btn:hover .ar{transform:translateX(-4px)}
+.btn-strong{color:var(--accent)}
+.portrait{position:relative;isolation:isolate}
+html[data-theme="dark"] .portrait::before{content:"";position:absolute;inset:-8% 0 -4%;z-index:-1;background:radial-gradient(60% 55% at 50% 42%,rgba(246,241,233,.10),transparent 70%);pointer-events:none}
+.portrait img{width:100%;filter:saturate(.92) contrast(1.02)}
+.portrait figcaption{display:flex;justify-content:space-between;gap:var(--s2);padding-block-start:var(--s2);border-block-start:1px solid var(--line);margin-block-start:var(--s2)}
+
+/* strip */
+.strip{border-block:1px solid var(--line);overflow:hidden}
+.strip ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);padding-block:var(--s2)}
+.strip li{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+html[data-lang="ar"] .strip li{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none}
+
+/* section frame */
+.sec{padding-block:clamp(56px,7vw,112px)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,48px);align-items:baseline;margin-block-end:clamp(32px,5vw,72px)}
+.sec-head .rule{margin-block-start:-6px}
+.sec-title{font-size:clamp(32px,4.6vw,68px)}
+html[data-lang="ar"] .sec-title{font-size:clamp(30px,4.2vw,60px)}
+.em{font-style:italic;color:var(--accent);padding-inline-end:.02em}
+html[data-lang="ar"] .em{font-style:normal;color:var(--accent)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:start}
+html[data-lang="ar"] .about-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.about-lead{font-size:clamp(20px,2.1vw,28px);line-height:1.5;letter-spacing:-.01em}
+html[data-lang="ar"] .about-lead{font-family:'Amiri',serif;font-weight:400;font-size:clamp(21px,2.2vw,30px);line-height:1.7;letter-spacing:0}
+.about-body p{color:var(--ink-2);margin-block-end:var(--s3);max-width:46ch}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-block-start:var(--s4);border-block-start:1px solid var(--line)}
+.tags li{padding-block:var(--s2);border-block-end:1px solid var(--line-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+html[data-lang="ar"] .tags li{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none}
+
+/* steps */
+.steps{border-block-start:1px solid var(--line)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,48px);padding-block:clamp(20px,2.4vw,32px);border-block-end:1px solid var(--line-2);align-items:baseline}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.1em}
+.step h3{font-family:var(--display);font-weight:400;font-size:clamp(19px,1.9vw,26px);letter-spacing:-.01em}
+html[data-lang="ar"] .step h3{font-family:var(--body);font-weight:600;font-size:clamp(17px,1.7vw,22px);letter-spacing:0}
+.step p{color:var(--ink-2);max-width:52ch}
+
+/* work */
+.work-list{display:grid;gap:clamp(44px,5.5vw,92px)}
+.proj{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(20px,3.4vw,56px);align-items:end;padding-block-start:clamp(20px,2.4vw,32px);border-block-start:1px solid var(--line-2)}
+html[data-lang="ar"] .proj{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)}
+.proj:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)}
+.proj:nth-child(even) .plate{order:2}
+.proj:nth-child(even) .proj-meta{order:1}
+.plate{position:relative;overflow:hidden;background:var(--paper-2)}
+.plate img{width:100%;aspect-ratio:760/475;object-fit:cover;object-position:top center;transform:scale(1.045);transition:transform 1.4s var(--ease);will-change:transform}
+.plate.in img{transform:scale(1)}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(22,17,14,.05));pointer-events:none}
+a.proj-link:hover .plate img{transform:scale(1.02)}
+.proj-meta{padding-block-end:var(--s2)}
+.proj-idx{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.16em;display:block;margin-block-end:var(--s2)}
+.proj h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.1vw,44px);letter-spacing:-.015em;line-height:1.04}
+html[data-lang="ar"] .proj h3{font-family:'Amiri',serif;font-weight:700;font-size:clamp(26px,3vw,42px);line-height:1.3;letter-spacing:0}
+.proj .kind{color:var(--ink-2);margin-block-start:var(--s1);max-width:30ch}
+.proj .open{display:inline-flex;align-items:center;gap:8px;margin-block-start:var(--s3);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+html[data-lang="ar"] .proj .open{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+.proj .open .ar{transition:transform .5s var(--ease)}
+a.proj-link:hover .open .ar{transform:translateX(5px)}
+html[dir="rtl"] a.proj-link:hover .open .ar{transform:translateX(-5px)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,72px);border-block-start:1px solid var(--line)}
+.svc{padding-block:clamp(24px,3vw,40px);border-block-end:1px solid var(--line-2)}
+.svc h3{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.2vw,30px);letter-spacing:-.01em;margin-block-end:var(--s2)}
+html[data-lang="ar"] .svc h3{font-family:var(--body);font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:0}
+.svc li{position:relative;color:var(--ink-2);padding-inline-start:18px;margin-block-end:6px}
+.svc li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.72em;width:8px;height:1px;background:var(--ink-3)}
+.svc .more{display:inline-block;margin-block-start:var(--s3);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border-block-end:1px solid transparent;transition:border-color .4s var(--ease)}
+.svc .more:hover{border-color:var(--accent)}
+html[data-lang="ar"] .svc .more{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block-start:1px solid var(--line)}
+.tools li{padding-block:clamp(20px,2.6vw,32px);border-block-end:1px solid var(--line-2);display:flex;align-items:baseline;gap:var(--s2)}
+.tools b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.01em}
+.tools span{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+html[data-lang="ar"] .tools span{font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:0;text-transform:none}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);border-block:1px solid var(--line);padding-block:clamp(28px,4vw,48px)}
+.num b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,84px);letter-spacing:-.03em;line-height:1}
+.num b .pc{font-family:var(--body);font-weight:300;font-size:.42em;vertical-align:super;letter-spacing:0;margin-inline-start:.06em}
+.num > span{color:var(--ink-2);display:block;margin-block-start:var(--s1);max-width:22ch}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px)}
+html[data-lang="ar"] .contact-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.field{position:relative;margin-block-end:var(--s3)}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-block-end:6px}
+html[data-lang="ar"] .field label{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-block-end:1px solid var(--line);color:var(--ink);font:inherit;padding:8px 0;border-radius:0;appearance:none;transition:border-color .4s var(--ease)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--ink)}
+.field textarea{resize:vertical;min-height:88px}
+.field select{cursor:pointer}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.submit{display:inline-flex;align-items:center;gap:12px;margin-block-start:var(--s2);font-size:15px;color:var(--accent);border-block-end:1px solid var(--accent);padding-block-end:6px}
+.submit .ar{transition:transform .5s var(--ease)}
+.submit:hover .ar{transform:translateX(5px)}
+html[dir="rtl"] .submit:hover .ar{transform:translateX(-5px)}
+.note{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-block-start:var(--s3);line-height:1.7}
+html[data-lang="ar"] .note{font-family:var(--body);font-size:12px;letter-spacing:0}
+.dl{border-block-start:1px solid var(--line)}
+.dl div{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);padding-block:var(--s2);border-block-end:1px solid var(--line-2);align-items:baseline}
+.dl dt,.dl b{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+html[data-lang="ar"] .dl dt{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+.dl a,.dl span{color:var(--ink)}
+.dl a:hover{color:var(--accent)}
+
+/* cta + footer */
+.cta{padding-block:clamp(72px,11vw,160px);border-block-start:1px solid var(--line)}
+.cta h2{font-size:clamp(34px,7vw,104px);line-height:.98;margin-block-end:var(--s4)}
+html[data-lang="ar"] .cta h2{font-size:clamp(32px,6.2vw,92px);line-height:1.24}
+.cta p{color:var(--ink-2);max-width:40ch;margin-block-end:var(--s4)}
+footer{padding-block:clamp(32px,4vw,56px);border-block-start:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.8fr)) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.foot .brand{font-size:clamp(22px,2.4vw,32px)}
+.foot p{color:var(--ink-2);max-width:30ch;margin-block-start:var(--s2)}
+.foot h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-block-end:var(--s2)}
+html[data-lang="ar"] .foot h4{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}
+.foot li{margin-block-end:6px}
+.foot a{color:var(--ink-2);transition:color .4s var(--ease);overflow-wrap:anywhere}
+.foot a:hover{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);padding-block-start:var(--s4);margin-block-start:clamp(24px,4vw,56px);border-block-start:1px solid var(--line-2)}
+.legal span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
+html[data-lang="ar"] .legal span{font-family:var(--body);font-size:12px;letter-spacing:0}
+
+/* motion */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .plate img{transform:none;transition:none}
+  *{animation:none!important}
+}
+@media (max-width:900px){
+  .hero-grid,.about-grid,.contact-grid,.proj,.proj:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  html[data-lang="ar"] .hero-grid,html[data-lang="ar"] .about-grid,html[data-lang="ar"] .contact-grid,html[data-lang="ar"] .proj{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:var(--s5)}
+  .portrait{max-width:340px}
+  .proj:nth-child(even) .plate,.proj:nth-child(even) .proj-meta{order:0}
+  .svc-grid{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{display:none}
+  .burger{display:block;margin-inline-start:auto;width:22px;height:14px;position:relative}
+  .burger i{position:absolute;inset-inline:0;height:1px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+  .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+  .ctrl{margin-inline-start:var(--s3)}
+}
+@media (max-width:560px){
+  .nums{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .num{display:flex;align-items:baseline;gap:var(--s3)}
+  .num span{margin:0}
+  .field-row{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .step{grid-template-columns:auto minmax(0,1fr);gap:8px var(--s2)}
+  .step p{grid-column:2}
+  .strip ul{justify-content:flex-start;gap:8px 16px}
+  .legal{flex-direction:column}
+}
+.menu{position:fixed;inset:0;z-index:70;background:var(--paper);display:none;padding:var(--gut);flex-direction:column;justify-content:center;gap:var(--s3)}
+.menu[data-open="true"]{display:flex}
+.menu a{font-family:var(--display);font-size:clamp(28px,9vw,44px);letter-spacing:-.02em}
+html[data-lang="ar"] .menu a{font-family:'Amiri',serif;font-weight:700}
+.menu .close{position:absolute;inset-block-start:var(--gut);inset-inline-end:var(--gut);font-family:var(--mono);font-size:12px;letter-spacing:.16em}
+</style>
+</head>
+<body id="top">
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span data-en="Mohamed Mostafa">محمد مصطفى</span></a>
+    <nav class="nav-links" aria-label="روابط الموقع">
+      <a href="#about" data-en="About">عني</a>
+      <a href="#services" data-en="Services">الخدمات</a>
+      <a href="#work" data-en="Work">الشغل</a>
+      <a href="#tools" data-en="Tools">الأدوات</a>
+      <a href="#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="ctrl">
+      <button class="lang" id="langBtn" aria-label="Switch language">
+        <span id="langAr" aria-current="true">ع</span><i></i><span id="langEn">EN</span>
+      </button>
+      <button class="theme" id="themeBtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" data-open="false">
+  <button class="close" id="menuClose" data-en="CLOSE">إغلاق</button>
+  <a href="#about" data-en="About">عني</a>
+  <a href="#services" data-en="Services">الخدمات</a>
+  <a href="#work" data-en="Work">الشغل</a>
+  <a href="#tools" data-en="Tools">الأدوات</a>
+  <a href="#contact" data-en="Contact">تواصل</a>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="avail rv" data-en="Available for a new project">متاح لمشروع جديد</p>
+    <div class="hero-grid">
+      <div>
+        <h1 class="display hero-name rv"><span data-en="Mohamed Mostafa">محمد مصطفى</span></h1>
+        <p class="hero-role rv rv-d1" data-en="I BUILD WEBSITES">بصمّم وببني مواقع</p>
+        <p class="hero-intro rv rv-d2" data-en="I build websites for shops, clinics and studios. Real, live sites you can open and try for yourself.">ببرمج مواقع للمحلات والعيادات والاستوديوهات، مواقع حقيقية شغالة تقدر تفتحها وتجربها بنفسك.</p>
+        <div class="cta-row rv rv-d3">
+          <a class="btn btn-strong" href="https://wa.me/201276623014" target="_blank" rel="noopener"><span data-en="Start your project">ابدأ مشروعك</span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn" href="#work"><span data-en="See the work">شوف الشغل</span></a>
+        </div>
+      </div>
+      <figure class="portrait rv rv-d2">
+        <img src="assets/portrait.webp" width="649" height="993" alt="محمد مصطفى" data-en-alt="Mohamed Mostafa" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="الخدمات">
+  <div class="wrap">
+    <ul>
+      <li data-en="Business sites">مواقع تعريفية</li>
+      <li data-en="Online stores">متاجر إلكترونية</li>
+      <li data-en="Landing pages">لاندنج بايج</li>
+      <li data-en="Brand identity">هوية بصرية</li>
+      <li data-en="Arabic RTL">عربي RTL</li>
+      <li data-en="Fast on mobile">سريع على الموبايل</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="Who I am">مين أنا</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv"><span data-en="WHO IS ">مين </span><em class="em" data-en="MOHAMED MOSTAFA">محمد مصطفى</em><span data-en="?">؟</span></h2>
+    <div class="about-grid" style="margin-block-start:clamp(24px,4vw,56px)">
+      <div class="about-body rv rv-d1">
+        <p class="about-lead" data-en="I design and build websites for small projects in Egypt: shops, clinics, studios and personal projects. Everything you see here is running on the internet right now, not a picture or a mockup.">بصمّم وببرمج مواقع للمشاريع الصغيرة في مصر: محلات، عيادات، استوديوهات، ومشاريع شخصية. كل حاجة بتشوفها هنا شغالة على الإنترنت فعلاً، مش صورة ولا نموذج.</p>
+      </div>
+      <div class="about-body rv rv-d2">
+        <p data-en="All of it is Arabic, right to left, from the first line. It opens fast on a phone, and nothing on the page loads from somewhere else.">شغلي كله عربي من اليمين للشمال من الأول، وبيفتح بسرعة على الموبايل. وكل حاجة في الصفحة بتتحمّل من الموقع نفسه.</p>
+        <p data-en="After delivery the code and the accounts are in your name. You can carry on with me, or carry on alone.">بعد التسليم، الكود والحسابات كلها باسمك. تقدر تكمّل معايا أو تكمّل لوحدك.</p>
+        <ul class="tags">
+          <li data-en="Arabic RTL">عربي RTL</li>
+          <li data-en="Fast on mobile">سريع على الموبايل</li>
+          <li data-en="No templates">بدون قوالب جاهزة</li>
+          <li data-en="The code is yours">الكود ملكك</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="How it works">طريقة الشغل</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv" data-en="HOW I WORK WITH YOU">أشتغل معاك إزاي؟</h2>
+    <div class="steps" style="margin-block-start:clamp(28px,4vw,56px)">
+      <div class="step rv"><span class="n">01</span><h3 data-en="We agree first">نتفق الأول</h3><p data-en="We set what is needed, the price and the date before I start. No surprises later.">بنحدد المطلوب والسعر والتاريخ قبل ما أبدأ، من غير مفاجآت بعدين.</p></div>
+      <div class="step rv"><span class="n">02</span><h3 data-en="The design">التصميم</h3><p data-en="I show you the shape of the pages first and we adjust it until it looks the way you pictured it.">بأوريك شكل الصفحات الأول ونعدّل فيه لحد ما يوصل للشكل اللي في دماغك.</p></div>
+      <div class="step rv"><span class="n">03</span><h3 data-en="The build">البرمجة</h3><p data-en="I write the site by hand, Arabic and right to left, and it works on any screen.">بكتب الموقع بنفسي، عربي مظبوط من اليمين، وبيشتغل على أي شاشة.</p></div>
+      <div class="step rv"><span class="n">04</span><h3 data-en="The review">المراجعة</h3><p data-en="You try the site on a real link, tell me what to change, and I make the changes.">بتجرب الموقع على لينك حقيقي وتقولّي التعديلات، وأنا بنفذها.</p></div>
+      <div class="step rv"><span class="n">05</span><h3 data-en="Delivery">التسليم</h3><p data-en="The site goes up on your domain, and the code and the accounts are in your name.">الموقع يطلع على الدومين بتاعك، والكود والحسابات كلها باسمك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="My work">أعمالي</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv"><span data-en="REAL WORK YOU CAN ">شغل حقيقي تقدر </span><em class="em" data-en="OPEN">تفتحه</em></h2>
+    <div class="work-list" style="margin-block-start:clamp(32px,5vw,80px)">
+
+      <a class="proj rv" href="https://mohamedmostafa24681000-wq.github.io/smart-school/" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-smart-school.webp" width="760" height="475" alt="منصة المدرسة الذكية" data-en-alt="Smart School" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">01</span>
+          <h3 data-en="Smart School">منصة المدرسة الذكية</h3>
+          <p class="kind" data-en="Learning platform">منصة تعليمية</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj rv" href="https://mahara-gyu1.onrender.com" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-mahara.webp" width="760" height="441" alt="مِهارة" data-en-alt="Mehara" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">02</span>
+          <h3 data-en="Mehara">مِهارة</h3>
+          <p class="kind" data-en="Training platform + admin dashboard + track communities">منصة تدريب + لوحة تحكم + مجتمعات مسارات</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj rv" href="https://mohamedmostafa24681000-wq.github.io/cashless-school/" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-cashless-school.webp" width="760" height="475" alt="كاشلس سكول" data-en-alt="Cashless School" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">03</span>
+          <h3 data-en="Cashless School">كاشلس سكول</h3>
+          <p class="kind" data-en="School payments">نظام دفع مدرسي</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj rv" href="https://mohamedmostafa24681000-wq.github.io/wedding-demo/" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-wedding.webp" width="760" height="475" alt="دعوة فرح (ديمو)" data-en-alt="Wedding invite (demo)" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">04</span>
+          <h3 data-en="Wedding invite (demo)">دعوة فرح (ديمو)</h3>
+          <p class="kind" data-en="Invitation page">صفحة دعوة</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj rv" href="https://mohamedmostafa24681000-wq.github.io/Furni/" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-furni.webp" width="760" height="475" alt="فرني" data-en-alt="Furni" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">05</span>
+          <h3 data-en="Furni">فرني</h3>
+          <p class="kind" data-en="Furniture store">متجر أثاث</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj rv" href="https://mohamedmostafa24681000-wq.github.io/Food-Lover2/" target="_blank" rel="noopener">
+        <div class="plate"><img src="assets/work-foodlover.webp" width="760" height="475" alt="فوود لافر" data-en-alt="Food Lover" loading="lazy" decoding="async"></div>
+        <div class="proj-meta">
+          <span class="proj-idx">06</span>
+          <h3 data-en="Food Lover">فوود لافر</h3>
+          <p class="kind" data-en="Restaurant site">موقع مطعم</p>
+          <span class="open"><span data-en="Visit site">افتح الموقع</span><span class="ar" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="Services">الخدمات</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv"><span data-en="WHAT I ">بعمل </span><em class="em" data-en="ACTUALLY BUILD">إيه بالظبط</em><span data-en="?">؟</span></h2>
+    <div class="svc-grid" style="margin-block-start:clamp(28px,4vw,56px)">
+      <div class="svc rv">
+        <h3 data-en="Business site">موقع تعريفي</h3>
+        <ul>
+          <li data-en="One page or more that introduces the work">صفحة واحدة أو أكتر بتعرّف بالشغل</li>
+          <li data-en="A gallery of the work and the place">معرض صور وأعمال</li>
+          <li data-en="WhatsApp button and a contact form">زرار واتساب ونموذج تواصل</li>
+        </ul>
+        <a class="more" href="#work" data-en="See my work">شوف شغلي</a>
+      </div>
+      <div class="svc rv rv-d1">
+        <h3 data-en="Online store">متجر إلكتروني</h3>
+        <ul>
+          <li data-en="Products, a cart and ordering">عرض المنتجات والسلة والطلب</li>
+          <li data-en="Cash on delivery or online payment">دفع عند الاستلام أو أونلاين</li>
+          <li data-en="A simple dashboard to manage it">لوحة بسيطة تدير منها المتجر</li>
+        </ul>
+        <a class="more" href="#work" data-en="See my work">شوف شغلي</a>
+      </div>
+      <div class="svc rv">
+        <h3 data-en="Landing page">لاندنج بايج</h3>
+        <ul>
+          <li data-en="One page for one service or offer">صفحة واحدة لخدمة أو عرض</li>
+          <li data-en="Built to turn a visitor into a message">مبنيّة تحوّل الزائر لرسالة</li>
+          <li data-en="Light and fast to open">خفيفة وسريعة في الفتح</li>
+        </ul>
+        <a class="more" href="#work" data-en="See my work">شوف شغلي</a>
+      </div>
+      <div class="svc rv rv-d1">
+        <h3 data-en="Brand identity">هوية بصرية للبراند</h3>
+        <ul>
+          <li data-en="Colours and type that fit together">ألوان وخطوط متناسقة</li>
+          <li data-en="A logo and its different versions">لوجو ونسخه المختلفة</li>
+          <li data-en="A short guide for how to use it">دليل مختصر لاستخدام الهوية</li>
+        </ul>
+        <a class="more" href="#work" data-en="See my work">شوف شغلي</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="My toolkit">أدوات بشتغل بيها</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv"><em class="em" data-en="WHAT">بشتغل</em><span data-en=" I BUILD WITH"> بإيه</span><span data-en="?">؟</span></h2>
+    <ul class="tools" style="margin-block-start:clamp(28px,4vw,56px)">
+      <li class="rv"><b>HTML</b><span data-en="Structure">الهيكل</span></li>
+      <li class="rv"><b>CSS</b><span data-en="Design">التصميم</span></li>
+      <li class="rv"><b>JS</b><span data-en="Interaction">التفاعل</span></li>
+      <li class="rv"><b>3D</b><span data-en="Three.js">ثري دي</span></li>
+      <li class="rv"><b>Node</b><span data-en="Server">السيرفر</span></li>
+      <li class="rv"><b>Git</b><span data-en="GitHub">جيت هاب</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="numbers" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="nums">
+      <div class="num rv"><b>6</b><span data-en="Projects live on the internet">مشاريع منشورة على الإنترنت</span></div>
+      <div class="num rv rv-d1"><b>6</b><span data-en="Tools I build with">أدوات بشتغل بيها</span></div>
+      <div class="num rv rv-d2"><b>100<span class="pc">%</span></b><span data-en="The code is yours">الكود ملكك</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" data-en="Contact">تواصل</span>
+      <div class="rule"></div>
+    </div>
+    <h2 class="display sec-title rv" data-en="CONTACT ME">تواصل معايا</h2>
+    <div class="contact-grid" style="margin-block-start:clamp(28px,4vw,56px)">
+      <form class="rv" id="waForm" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="f-name" data-en="Your name">اسمك</label><input id="f-name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="f-email" data-en="Email">الإيميل</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-phone" data-en="WhatsApp">رقم الواتساب</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-svc" data-en="Service needed">الخدمة المطلوبة</label>
+            <select id="f-svc" name="service">
+              <option value="" data-en="Choose a service">اختار الخدمة</option>
+              <option value="موقع تعريفي" data-en="Business site">موقع تعريفي</option>
+              <option value="متجر إلكتروني" data-en="Online store">متجر إلكتروني</option>
+              <option value="لاندنج بايج" data-en="Landing page">لاندنج بايج</option>
+              <option value="هوية بصرية" data-en="Brand identity">هوية بصرية</option>
+              <option value="حاجة تانية" data-en="Something else">حاجة تانية</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg" data-en="Project details">تفاصيل المشروع</label><textarea id="f-msg" name="details" rows="3"></textarea></div>
+        <button class="submit" type="submit"><span data-en="Send on WhatsApp">ابعت على واتساب</span><span class="ar" aria-hidden="true">→</span></button>
+        <p class="note" data-en="The message opens in WhatsApp straight away. Nothing is stored here.">الرسالة بتتفتح في واتساب على طول. مفيش حاجة بتتسجل هنا.</p>
+      </form>
+      <div class="rv rv-d1">
+        <dl class="dl">
+          <div><dt data-en="WhatsApp">واتساب</dt><dd><a href="https://wa.me/201276623014" target="_blank" rel="noopener" dir="ltr">0127 662 3014</a></dd></div>
+          <div><dt data-en="GitHub">جيت هاب</dt><dd><a href="https://github.com/mohamedmostafa24681000-wq" target="_blank" rel="noopener" dir="ltr">mohamedmostafa24681000-wq</a></dd></div>
+          <div><dt data-en="Status">الحالة</dt><dd><span data-en="Available for a new project, this week">متاح لمشروع جديد، الأسبوع ده</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="display rv"><span data-en="LET'S BUILD SOMETHING ">خلّينا نعمل حاجة </span><em class="em" data-en="DIFFERENT">مختلفة</em></h2>
+    <p class="rv rv-d1" data-en="You have a project or an idea? Send it over on WhatsApp and I will answer you.">عندك مشروع أو فكرة؟ ابعتها على واتساب وأنا هرد عليك.</p>
+    <div class="cta-row rv rv-d2">
+      <a class="btn btn-strong" href="https://wa.me/201276623014" target="_blank" rel="noopener"><span data-en="Start a project">ابدأ مشروع</span><span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://wa.me/201276623014" target="_blank" rel="noopener" data-en="Say hello">كلّمني</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand" data-en="BUNYAN">بنيان</div>
+        <p data-en="I design and build websites for small projects in Egypt, Arabic and right to left.">بصمّم وببرمج مواقع للمشاريع الصغيرة في مصر، عربي من اليمين للشمال.</p>
+      </div>
+      <div>
+        <h4 data-en="Browse">تصفح</h4>
+        <ul>
+          <li><a href="#top" data-en="Home">الرئيسية</a></li>
+          <li><a href="#about" data-en="About">عني</a></li>
+          <li><a href="#services" data-en="Services">الخدمات</a></li>
+          <li><a href="#work" data-en="Work">الشغل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Get in touch">تواصل معايا</h4>
+        <ul>
+          <li><a href="https://wa.me/201276623014" target="_blank" rel="noopener" dir="ltr">+20 127 662 3014</a></li>
+          <li><a href="https://github.com/mohamedmostafa24681000-wq" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.tiktok.com/@bunyan.dev" target="_blank" rel="noopener" dir="ltr">TikTok @bunyan.dev</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Top">فوق</h4>
+        <ul><li><a href="#top" data-en="Back to top ↑">ارجع لفوق ↑</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span data-en="© 2026 Mohamed Mostafa. All rights reserved.">© 2026 محمد مصطفى. كل الحقوق محفوظة.</span>
+      <span data-en="Designed and built by Mohamed Mostafa">صُمّم واتبرمج بواسطة محمد مصطفى</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement, root=document.body;
+  /* store arabic originals once */
+  function each(list,fn){Array.prototype.forEach.call(list,fn);}
+  each(document.querySelectorAll('[data-en]'),function(el){el.setAttribute('data-ar',el.textContent);});
+  each(document.querySelectorAll('[data-en-alt]'),function(el){el.setAttribute('data-ar-alt',el.getAttribute('alt')||'');});
+  function applyLang(l){
+    d.setAttribute('data-lang',l); d.lang=l; d.dir=(l==='ar')?'rtl':'ltr';
+    each(document.querySelectorAll('[data-en]'),function(el){
+      var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');
+      if(v!==null) el.textContent=v;
+    });
+    each(document.querySelectorAll('[data-en-alt]'),function(el){
+      el.setAttribute('alt',(l==='en')?el.getAttribute('data-en-alt'):el.getAttribute('data-ar-alt'));
+    });
+    var a=document.getElementById('langAr'), e=document.getElementById('langEn');
+    if(a&&e){a.setAttribute('aria-current',l==='ar'?'true':'false');e.setAttribute('aria-current',l==='en'?'true':'false');}
+    try{localStorage.setItem('la-lang',l);}catch(x){}
+  }
+  function applyTheme(t){
+    d.setAttribute('data-theme',t);
+    var b=document.getElementById('themeBtn'); if(b) b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+    try{localStorage.setItem('la-theme',t);}catch(x){}
+  }
+  applyLang(d.getAttribute('data-lang')||'ar');
+  applyTheme(d.getAttribute('data-theme')||'light');
+  document.getElementById('langBtn').addEventListener('click',function(){applyLang(d.getAttribute('data-lang')==='ar'?'en':'ar');});
+  document.getElementById('themeBtn').addEventListener('click',function(){applyTheme(d.getAttribute('data-theme')==='dark'?'light':'dark');});
+
+  /* nav hairline */
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.setAttribute('data-stuck',window.scrollY>12?'true':'false');}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* mobile menu */
+  var menu=document.getElementById('menu'), burger=document.getElementById('burger');
+  function closeMenu(){menu.setAttribute('data-open','false');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  burger.addEventListener('click',function(){menu.setAttribute('data-open','true');burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
+  document.getElementById('menuClose').addEventListener('click',closeMenu);
+  each(menu.querySelectorAll('a'),function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+
+  /* reveals */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.rv, .plate');
+  if(reduce||!('IntersectionObserver' in window)){each(items,function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    each(items,function(el){io.observe(el);});
+  }
+
+  /* whatsapp form */
+  var form=document.getElementById('waForm');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+    var lines=[];
+    if(v('f-name')) lines.push((d.getAttribute('data-lang')==='en'?'Name: ':'الاسم: ')+v('f-name'));
+    if(v('f-phone')) lines.push((d.getAttribute('data-lang')==='en'?'WhatsApp: ':'واتساب: ')+v('f-phone'));
+    if(v('f-email')) lines.push((d.getAttribute('data-lang')==='en'?'Email: ':'الإيميل: ')+v('f-email'));
+    if(v('f-svc')) lines.push((d.getAttribute('data-lang')==='en'?'Service: ':'الخدمة: ')+v('f-svc'));
+    if(v('f-msg')) lines.push((d.getAttribute('data-lang')==='en'?'Details: ':'التفاصيل: ')+v('f-msg'));
+    window.open('https://wa.me/201276623014'+(lines.length?'?text='+encodeURIComponent(lines.join('\n')):''),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
