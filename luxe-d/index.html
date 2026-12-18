@@ -217,14 +217,14 @@ html[data-lang="ar"] .tools span{font-family:var(--body);font-weight:500;font-si
 .num b .pc{font-family:var(--body);font-weight:300;font-size:.42em;vertical-align:super;letter-spacing:0;margin-inline-start:.06em}
 .num > span{color:var(--ink-2);display:block;margin-block-start:var(--s1);max-width:22ch}
 
-.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .cert{padding:18px;display:flex;flex-direction:column;gap:6px;min-height:132px}
 .cert .cnum{font-family:var(--mono);font-size:10px;color:var(--bronze);letter-spacing:.16em}
-.cert b{font-family:var(--display);font-weight:400;font-size:clamp(18px,1.6vw,24px)}
-.cert span:last-child{font-size:12px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
-html[data-lang="ar"] .cert span:last-child{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none}
-.cert.badge{border-color:rgba(226,43,34,.35)}
-@media (max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cert b{font-family:var(--body);font-weight:600;font-size:clamp(14px,1.1vw,16px);line-height:1.35}
+.cert .issuer{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.04em}
+.cert .cdate{font-size:11.5px;color:var(--ink-2);font-family:var(--mono);letter-spacing:.06em}
+.cert .clink{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-b);margin-block-start:6px;text-shadow:0 0 16px var(--glow)}
+html[data-lang="ar"] @media (max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px)}
@@ -588,13 +588,41 @@ html[data-lang="ar"] .menu a{font-family:'Amiri',serif;font-weight:700}
     </div>
     <h2 class="display sec-title rv"><span data-en="WHAT I ">اللي </span><em class="em" data-en="FINISHED">خلّصته</em></h2>
     <div class="certs" style="margin-block-start:clamp(28px,4vw,56px)">
-      <div class="cert card rv"><span class="cnum">01</span><b>Cisco</b><span data-en="Certificate">شهادة سيسكو</span></div>
-      <div class="cert card rv"><span class="cnum">02</span><b>Cisco</b><span data-en="Certificate">شهادة سيسكو</span></div>
-      <div class="cert card rv"><span class="cnum">03</span><b>Cisco</b><span data-en="Certificate">شهادة سيسكو</span></div>
-      <div class="cert card rv"><span class="cnum">04</span><b>Cisco</b><span data-en="Certificate">شهادة سيسكو</span></div>
-      <div class="cert card rv"><span class="cnum">05</span><b>Cisco</b><span data-en="Certificate">شهادة سيسكو</span></div>
-      <div class="cert badge card rv"><b>Credly</b><span data-en="Badge">شارة</span></div>
-      <div class="cert badge card rv"><b>Credly</b><span data-en="Badge">شارة</span></div>
+      <div class="cert card rv">
+        <span class="cnum">01</span>
+        <b>Introduction to Modern AI</b>
+        <span class="issuer">Cisco Networking Academy</span>
+        <span class="cdate" data-en="28 Feb 2025">٢٨ فبراير ٢٠٢٥</span>
+        <a class="clink" href="https://www.credly.com/badges/e0e48d57-849e-46e7-a74a-76f2300070ac" target="_blank" rel="noopener">Credly <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cert card rv">
+        <span class="cnum">02</span>
+        <b>Introduction to Data Science</b>
+        <span class="issuer">Cisco Networking Academy</span>
+        <span class="cdate" data-en="25 Feb 2025">٢٥ فبراير ٢٠٢٥</span>
+        <a class="clink" href="https://www.credly.com/badges/6787650c-9499-4f8c-954a-efc7b3181a8b" target="_blank" rel="noopener">Credly <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cert card rv">
+        <span class="cnum">03</span>
+        <b>Exploring Networking with Cisco Packet Tracer</b>
+        <span class="issuer">Cisco Networking Academy</span>
+        <span class="cdate" data-en="21 Feb 2025">٢١ فبراير ٢٠٢٥</span>
+        
+      </div>
+      <div class="cert card rv">
+        <span class="cnum">04</span>
+        <b>Introduction to IoT and Digital Transformation</b>
+        <span class="issuer">Cisco Networking Academy</span>
+        <span class="cdate" data-en="21 Feb 2025">٢١ فبراير ٢٠٢٥</span>
+        
+      </div>
+      <div class="cert card rv">
+        <span class="cnum">05</span>
+        <b>Computer Hardware Basics</b>
+        <span class="issuer">Cisco Networking Academy</span>
+        <span class="cdate" data-en="14 Feb 2025">١٤ فبراير ٢٠٢٥</span>
+        
+      </div>
     </div>
   </div>
 </section>
