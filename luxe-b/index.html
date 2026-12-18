@@ -87,7 +87,7 @@ html[dir="rtl"][data-theme="light"] .theme::after{transform:translateX(-12px)}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,3vw,40px);padding-block:clamp(96px,11vw,132px) clamp(20px,3vw,44px);position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(29vw,360px));gap:clamp(16px,3vw,44px);align-items:end}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,26vw,340px);gap:clamp(16px,3vw,44px);align-items:end}
 .hero-grid .hero-name{grid-column:1 / -1}
 .hero-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-inline:var(--gut);max-width:var(--max);margin-inline:auto;width:100%}
 .hero-name{font-size:clamp(54px,11.6vw,172px);margin:0}
@@ -700,8 +700,9 @@ html[data-lang="ar"] .menu a{font-family:'Plex Arabic';font-weight:600;letter-sp
   var items=document.querySelectorAll('.rv, .shot, .photo');
   if(reduce||!('IntersectionObserver' in window)){each(items,function(el){el.classList.add('in');});}
   else{
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -2% 0px',threshold:.01});
     each(items,function(el){io.observe(el);});
+    each(document.querySelectorAll('.hero .rv, .hero-name'),function(el){el.classList.add('in');});
   }
 
   /* custom cursor (desktop, fine pointer) */

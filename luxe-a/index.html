@@ -79,8 +79,8 @@ html[data-theme="dark"] .theme{transform:rotate(180deg)}
 
 /* hero */
 .hero{padding-block-start:clamp(104px,14vw,180px);padding-block-end:clamp(48px,7vw,96px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,420px));gap:clamp(24px,4vw,64px);align-items:end}
-html[data-lang="ar"] .hero-grid{grid-template-columns:minmax(0,min(34vw,420px)) minmax(0,1fr)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,28vw,380px);gap:clamp(24px,4vw,64px);align-items:end}
+html[data-lang="ar"] .hero-grid{grid-template-columns:clamp(200px,28vw,380px) minmax(0,1fr)}
 .hero-name{font-size:clamp(56px,10.6vw,168px);margin-block-end:var(--s3);overflow:visible;padding-block-end:.08em}
 .hero-role{font-family:var(--mono);font-size:clamp(11px,1vw,13px);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);margin-block-end:var(--s5)}
 html[data-lang="ar"] .hero-role{font-family:var(--body);font-weight:600;letter-spacing:.02em;font-size:clamp(13px,1.2vw,16px);text-transform:none}
@@ -658,8 +658,9 @@ html[data-lang="ar"] .menu a{font-family:'Amiri',serif;font-weight:700}
   else{
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    },{rootMargin:'0px 0px -2% 0px',threshold:.01});
     each(items,function(el){io.observe(el);});
+    each(document.querySelectorAll('.hero .rv'),function(el){el.classList.add('in');});
   }
 
   /* whatsapp form */
