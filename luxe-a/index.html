@@ -232,6 +232,9 @@ html[data-lang="ar"] .legal span{font-family:var(--body);font-size:12px;letter-s
   .plate img{transform:none;transition:none}
   *{animation:none!important}
 }
+@media (max-height:820px) and (min-width:901px){
+  .portrait img{max-height:56vh;width:auto;margin-inline-start:auto}
+}
 @media (max-width:900px){
   .hero-grid,.about-grid,.contact-grid,.proj,.proj:nth-child(even){grid-template-columns:minmax(0,1fr)}
   html[data-lang="ar"] .hero-grid,html[data-lang="ar"] .about-grid,html[data-lang="ar"] .contact-grid,html[data-lang="ar"] .proj{grid-template-columns:minmax(0,1fr)}
